@@ -1,10 +1,11 @@
 const HomeRouter = require('express').Router()
+const path = require('path')
 
 
 
 HomeRouter.get('/home', (req, res) => {
     console.log(req.url, "working✅")
-    res.send("Hello, World! my home ")
+    res.sendFile(path.join(__dirname, '../views/home.html'))
 })
 
 
