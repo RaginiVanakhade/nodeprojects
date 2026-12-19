@@ -1,0 +1,58 @@
+.add-home-card h1 {
+    margin-bottom: 32px;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.add-home-card label {
+    display: block;
+    margin-bottom: 10px;
+    color: #444;
+    font-size: 0.94rem;
+    font-weight: 650;
+}
+
+.add-home-card input {
+    width: 100%;
+    min-height: 54px;
+    padding: 0 16px;
+    border: 1px solid #d8d8d8;
+    border-radius: 12px;
+    outline: none;
+    background: #fff;
+    color: #242424;
+    font: inherit;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.add-home-card input::placeholder {
+    color: #999;
+}
+
+.add-home-card input:focus {
+    border-color: #ff5a5f;
+    box-shadow: 0 0 0 4px rgba(255, 90, 95, 0.14);
+}
+
+.add-home-card button {
+    width: 100%;
+    min-height: 54px;
+    margin-top: 20px;
+    border: 0;
+    border-radius: 12px;
+    background: #ff5a5f;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.add-home-card button:hover {
+    transform: translateY(-1px);
+    background: #e94e54;
+}
+
+.add-home-card button:focus-visible {
+    outline: 3px solid rgba(255, 90, 95, 0.35);
+    outline-offset: 3px;
+}
