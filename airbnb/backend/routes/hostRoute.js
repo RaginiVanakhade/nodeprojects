@@ -3,9 +3,13 @@ const path = require('path')
 
 
 
-hostRoute.get('/', (req, res) => {
-    console.log(req.url, "working✅")
-    res.sendFile(path.join(__dirname, '../views/home.html'))
+hostRoute.get('/add-home', (req, res, next) => {
+    res.sendFile(path.join(__dirname, '../views/addHome.html'))
+})
+
+hostRoute.post('/add-home', (req, res, next) => {
+    console.log("input value : ", req.body)
+    res.sendFile(path.join(__dirname, '../views/homeadded.html'))
 })
 
 
