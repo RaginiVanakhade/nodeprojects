@@ -21,9 +21,11 @@
         <section class="page-card add-home-card">
             <p class="eyebrow">Share your space</p>
             <h1>Register your home</h1>
-            <label for="home-name">Home name</label>
-            <input id="home-name" type="text" placeholder="Enter home name">
-            <button type="button" onclick="window.location.href='/add-home'">Submit</button>
+            <form action="/add-home" method="post">
+                <label for="home-name">Home name</label>
+                <input id="home-name" name="homeName" type="text" placeholder="Enter home name">
+                <button type="submit">Submit</button>
+            </form>
         </section>
     </main>
 </body>
