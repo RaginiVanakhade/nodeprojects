@@ -5,6 +5,9 @@ const userRoute = require('./routes/userRoute')
 const path = require('path')
 
 const app = express()
+
+app.set('view engine', 'ejs')
+app.set('views', 'views')
 app.use(cors())
 app.use(express.urlencoded({ extended: false }))
 app.use(express.static(path.join(__dirname, 'public')))

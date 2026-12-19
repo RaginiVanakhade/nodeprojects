@@ -20,6 +20,14 @@
         <section class="page-card welcome-card">
             <p class="eyebrow">Feel at home, anywhere</p>
             <h1>Welcome to Airbnb</h1>
+
+            here are out registerd homes :
+
+            <ul>
+                <% registerHome.forEach((home) => { %>
+                    <li><%= home.homeName %></li>
+                <% }) %>
+            </ul>
         </section>
     </main>
 </body>
