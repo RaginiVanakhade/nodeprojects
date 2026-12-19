@@ -1,6 +1,6 @@
 const express = require('express')
 const cors = require('cors')
-const hostRoute = require('./routes/hostRoute')
+const { hostRoute } = require('./routes/hostRoute')
 const userRoute = require('./routes/userRoute')
 const path = require('path')
 
