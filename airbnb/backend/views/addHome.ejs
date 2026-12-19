@@ -10,9 +10,27 @@
             <p class="eyebrow">Share your space</p>
             <h1>Register your home</h1>
             <form action="/add-home" method="post">
-                <label for="home-name">Home name</label>
-                <input id="home-name" name="homeName" type="text" placeholder="Enter home name">
-                <button type="submit">Submit</button>
+                <div class="form-field">
+                    <label for="home-name">Home name</label>
+                    <input id="home-name" name="homeName" type="text" placeholder="Cozy city apartment" required>
+                </div>
+                <div class="form-field">
+                    <label for="price">Price per night</label>
+                    <input id="price" name="price" type="number" min="1" placeholder="120" required>
+                </div>
+                <div class="form-field">
+                    <label for="location">Location</label>
+                    <input id="location" name="location" type="text" placeholder="New York, NY" required>
+                </div>
+                <div class="form-field">
+                    <label for="rating">Rating out of 5</label>
+                    <input id="rating" name="rating" type="number" min="1" max="5" step="0.1" placeholder="4.8" required>
+                </div>
+                <div class="form-field form-field-wide">
+                    <label for="photourl">Photo URL (optional)</label>
+                    <input id="photourl" name="photourl" type="url" placeholder="https://example.com/photo.jpg">
+                </div>
+                <button class="form-field-wide" type="submit">Add home</button>
             </form>
         </section>
     </main>

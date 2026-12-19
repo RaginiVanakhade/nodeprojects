@@ -1,20 +1,35 @@
+.add-home-card {
+    width: min(100%, 760px);
+    padding: clamp(24px, 4vw, 48px);
+}
+
 .add-home-card h1 {
-    margin-bottom: 32px;
+    margin-bottom: 20px;
     font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.add-home-card form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
 }
 
 .add-home-card label {
     display: block;
-    margin-bottom: 10px;
+    margin: 0 0 6px;
     color: #444;
     font-size: 0.94rem;
     font-weight: 650;
 }
 
+.add-home-card .form-field-wide {
+    grid-column: 1 / -1;
+}
+
 .add-home-card input {
     width: 100%;
-    min-height: 54px;
-    padding: 0 16px;
+    min-height: 46px;
+    padding: 0 12px;
     border: 1px solid #d8d8d8;
     border-radius: 12px;
     outline: none;
@@ -35,8 +50,8 @@
 
 .add-home-card button {
     width: 100%;
-    min-height: 54px;
-    margin-top: 20px;
+    min-height: 46px;
+    margin-top: 2px;
     border: 0;
     border-radius: 12px;
     background: #ff5a5f;
@@ -55,4 +70,15 @@
 .add-home-card button:focus-visible {
     outline: 3px solid rgba(255, 90, 95, 0.35);
     outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+    .add-home-card form {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .add-home-card .form-field-wide {
+        grid-column: auto;
+    }
 }
