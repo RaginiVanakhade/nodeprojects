@@ -12,16 +12,12 @@ const {
     updateProject,
     deleteProject,
     updateProjectStatus,
-     uploadProjectImages,
-    deleteProjectImage
+    uploadProjectImages,
+    deleteProjectImage,
+    updateProjectPublishStatus
 } = require("../controllers/projectController");
 
 const upload = require("../middleware/uploadMiddleware");
-
-const {
-    uploadProjectImages,
-    deleteProjectImage
-} = require("../controllers/projectController");
 
 // Public routes
 router.get("/", getProjects);
