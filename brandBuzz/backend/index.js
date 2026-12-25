@@ -3,15 +3,15 @@ const express = require("express");
 const dotenv = require("dotenv");
 const cookieParser = require("cookie-parser");
 const connectDB = require("./config/db");
+
 const authRoutes = require("./routes/authRoutes");
+const projectRoutes = require("./routes/projectRoutes");
 
 dotenv.config();
 
 const app = express();
 
 app.use(express.json());
-
-// Cookie Parser Middleware
 app.use(cookieParser());
 
 // MongoDB Connection
@@ -23,6 +23,9 @@ app.get("/", (req, res) => {
 
 // Auth Routes
 app.use("/api/auth", authRoutes);
+
+// Project Routes
+app.use("/api/projects", projectRoutes);
 
 const PORT = process.env.PORT || 5000;
 
