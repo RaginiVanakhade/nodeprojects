@@ -302,3 +302,108 @@ exports.updateProjectStatus = async (req, res) => {
         });
     }
 };
+
+
+
+
+
+
+
+
+const path = require("path");
+const fs = require("fs");
+
+// Upload project images
+exports.uploadProjectImages = async (req, res) => {
+    try {
+        const project = await Project.findById(req.params.id);
+
+        if (!project) {
+            if (req.files) {
+                req.files.forEach(file => {
+                    fs.unlinkSync(file.path);
+                });
+            }
+
+            return res.status(404).json({
+                success: false,
+                message: "Project not found"
+            });
+        }
+
+        if (!req.files || req.files.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Please select images"
+            });
+        }
+
+        const imageData = req.files.map(file => ({
+            url: `/uploads/${file.filename}`,
+            publicId: file.filename
+        }));
+
+        project.images.push(...imageData);
+
+        await project.save();
+
+        res.status(200).json({
+            success: true,
+            message: "Images uploaded successfully",
+            images: project.images
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
+// Delete project image
+exports.deleteProjectImage = async (req, res) => {
+    try {
+        const project = await Project.findById(req.params.id);
+
+        if (!project) {
+            return res.status(404).json({
+                success: false,
+                message: "Project not found"
+            });
+        }
+
+        const image = project.images.id(req.params.imageId);
+
+        if (!image) {
+            return res.status(404).json({
+                success: false,
+                message: "Image not found"
+            });
+        }
+
+        const filePath = path.join(
+            __dirname,
+            "../uploads",
+            image.publicId
+        );
+
+        if (fs.existsSync(filePath)) {
+            fs.unlinkSync(filePath);
+        }
+
+        image.deleteOne();
+        await project.save();
+
+        res.status(200).json({
+            success: true,
+            message: "Image deleted successfully"
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};

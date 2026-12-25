@@ -14,6 +14,13 @@ const {
     updateProjectStatus
 } = require("../controllers/projectController");
 
+const upload = require("../middleware/uploadMiddleware");
+
+const {
+    uploadProjectImages,
+    deleteProjectImage
+} = require("../controllers/projectController");
+
 // Public routes
 router.get("/", getProjects);
 router.get("/admin/all", protect, getAdminProjects);
@@ -25,4 +32,19 @@ router.put("/:id", protect, updateProject);
 router.delete("/:id", protect, deleteProject);
 router.patch("/:id/status", protect, updateProjectStatus);
 
+router.post(
+    "/:id/images",
+    protect,
+    upload.array("images", 10),
+    uploadProjectImages
+);
+
+router.delete(
+    "/:id/images/:imageId",
+    protect,
+    deleteProjectImage
+);
+
 module.exports = router;
+
+
