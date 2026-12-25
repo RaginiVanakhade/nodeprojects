@@ -11,7 +11,9 @@ const {
     createProject,
     updateProject,
     deleteProject,
-    updateProjectStatus
+    updateProjectStatus,
+     uploadProjectImages,
+    deleteProjectImage
 } = require("../controllers/projectController");
 
 const upload = require("../middleware/uploadMiddleware");
@@ -43,6 +45,12 @@ router.delete(
     "/:id/images/:imageId",
     protect,
     deleteProjectImage
+);
+
+router.patch(
+    "/:id/publish",
+    protect,
+    updateProjectPublishStatus
 );
 
 module.exports = router;

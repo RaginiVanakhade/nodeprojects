@@ -162,6 +162,7 @@ exports.createProject = async (req, res) => {
 };
 
 // 5. Update project
+// Update Project
 exports.updateProject = async (req, res) => {
     try {
         if (!mongoose.isValidObjectId(req.params.id)) {
@@ -180,6 +181,8 @@ exports.updateProject = async (req, res) => {
             });
         }
 
+        const oldTitle = project.title;
+
         const allowedFields = [
             "title",
             "location",
@@ -197,7 +200,11 @@ exports.updateProject = async (req, res) => {
             }
         }
 
-        if (req.body.title && req.body.title !== project.title) {
+        // Generate new slug if title changes
+        if (
+            req.body.title !== undefined &&
+            req.body.title !== oldTitle
+        ) {
             project.slug = await createSlug(
                 req.body.title,
                 project._id
@@ -206,13 +213,14 @@ exports.updateProject = async (req, res) => {
 
         await project.save();
 
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
             message: "Project updated successfully",
             project
         });
+
     } catch (error) {
-        res.status(400).json({
+        return res.status(400).json({
             success: false,
             message: error.message
         });
@@ -361,9 +369,16 @@ exports.uploadProjectImages = async (req, res) => {
     }
 };
 
-// Delete project image
+// Delete Project Image
 exports.deleteProjectImage = async (req, res) => {
     try {
+        if (!mongoose.isValidObjectId(req.params.id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid project ID"
+            });
+        }
+
         const project = await Project.findById(req.params.id);
 
         if (!project) {
@@ -388,20 +403,74 @@ exports.deleteProjectImage = async (req, res) => {
             image.publicId
         );
 
-        if (fs.existsSync(filePath)) {
-            fs.unlinkSync(filePath);
-        }
-
+        // Remove image from database first
         image.deleteOne();
+
         await project.save();
 
-        res.status(200).json({
+        // Remove physical file
+        if (fs.existsSync(filePath)) {
+            await fs.promises.unlink(filePath);
+        }
+
+        return res.status(200).json({
             success: true,
             message: "Image deleted successfully"
         });
 
     } catch (error) {
-        res.status(500).json({
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
+// Publish / Unpublish Project
+exports.updateProjectPublishStatus = async (req, res) => {
+    try {
+        const { isPublished } = req.body;
+
+        if (typeof isPublished !== "boolean") {
+            return res.status(400).json({
+                success: false,
+                message: "isPublished must be true or false"
+            });
+        }
+
+        if (!mongoose.isValidObjectId(req.params.id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid project ID"
+            });
+        }
+
+        const project = await Project.findByIdAndUpdate(
+            req.params.id,
+            { isPublished },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!project) {
+            return res.status(404).json({
+                success: false,
+                message: "Project not found"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: isPublished
+                ? "Project published successfully"
+                : "Project unpublished successfully",
+            project
+        });
+
+    } catch (error) {
+        return res.status(500).json({
             success: false,
             message: error.message
         });

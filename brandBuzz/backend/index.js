@@ -7,6 +7,8 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const projectRoutes = require("./routes/projectRoutes");
 const enquiryRoutes = require("./routes/enquiryRoutes");
+const testimonialRoutes = require("./routes/testimonialRoutes");
+const companyRoutes = require("./routes/companyRoutes");
 
 dotenv.config();
 
@@ -16,6 +18,8 @@ app.use(express.json());
 app.use(cookieParser());
 app.use("/uploads", express.static("uploads"));
 app.use("/api/enquiries", enquiryRoutes);
+app.use("/api/testimonials", testimonialRoutes);
+app.use("/api/content/company", companyRoutes);
 
 // MongoDB Connection
 connectDB();
