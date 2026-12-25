@@ -160,3 +160,56 @@ exports.deleteMilestone = async (req, res) => {
         });
     }
 };
+
+
+
+// Publish / Unpublish Milestone
+exports.updateMilestonePublishStatus = async (req, res) => {
+    try {
+        const { isPublished } = req.body;
+
+        if (typeof isPublished !== "boolean") {
+            return res.status(400).json({
+                success: false,
+                message: "isPublished must be true or false"
+            });
+        }
+
+        if (!mongoose.isValidObjectId(req.params.id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid milestone ID"
+            });
+        }
+
+        const milestone = await Milestone.findByIdAndUpdate(
+            req.params.id,
+            { isPublished },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!milestone) {
+            return res.status(404).json({
+                success: false,
+                message: "Milestone not found"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: isPublished
+                ? "Milestone published successfully"
+                : "Milestone unpublished successfully",
+            milestone
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};

@@ -61,19 +61,24 @@ exports.getProjects = async (req, res) => {
 };
 
 // 2. Get single published project
+
 exports.getProjectById = async (req, res) => {
     try {
-        if (!mongoose.isValidObjectId(req.params.id)) {
-            return res.status(400).json({
-                success: false,
-                message: "Invalid project ID"
-            });
+        const { id } = req.params;
+
+        const isObjectId = mongoose.isValidObjectId(id);
+
+        const filter = {
+            isPublished: true
+        };
+
+        if (isObjectId) {
+            filter._id = id;
+        } else {
+            filter.slug = id;
         }
 
-        const project = await Project.findOne({
-            _id: req.params.id,
-            isPublished: true
-        });
+        const project = await Project.findOne(filter);
 
         if (!project) {
             return res.status(404).json({
@@ -82,17 +87,19 @@ exports.getProjectById = async (req, res) => {
             });
         }
 
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
             project
         });
+
     } catch (error) {
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
             message: error.message
         });
     }
 };
+
 
 // 3. Get all projects for Admin
 exports.getAdminProjects = async (req, res) => {

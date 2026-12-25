@@ -165,3 +165,56 @@ exports.deleteTeamMember = async (req, res) => {
         });
     }
 };
+
+
+
+// Publish / Unpublish Team Member
+exports.updateTeamPublishStatus = async (req, res) => {
+    try {
+        const { isPublished } = req.body;
+
+        if (typeof isPublished !== "boolean") {
+            return res.status(400).json({
+                success: false,
+                message: "isPublished must be true or false"
+            });
+        }
+
+        if (!mongoose.isValidObjectId(req.params.id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid team member ID"
+            });
+        }
+
+        const teamMember = await Team.findByIdAndUpdate(
+            req.params.id,
+            { isPublished },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!teamMember) {
+            return res.status(404).json({
+                success: false,
+                message: "Team member not found"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: isPublished
+                ? "Team member published successfully"
+                : "Team member unpublished successfully",
+            teamMember
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};

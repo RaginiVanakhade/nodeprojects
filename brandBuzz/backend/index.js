@@ -3,6 +3,7 @@ const express = require("express");
 const dotenv = require("dotenv");
 const cookieParser = require("cookie-parser");
 const connectDB = require("./config/db");
+const cors = require("cors");
 
 const authRoutes = require("./routes/authRoutes");
 const projectRoutes = require("./routes/projectRoutes");
@@ -16,6 +17,10 @@ const teamRoutes = require("./routes/teamRoutes");
 dotenv.config();
 
 const app = express();
+app.use(cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    credentials: true
+}));
 
 app.use(express.json());
 app.use(cookieParser());

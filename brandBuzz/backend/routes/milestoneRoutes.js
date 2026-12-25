@@ -8,7 +8,8 @@ const {
     getAllMilestones,
     createMilestone,
     updateMilestone,
-    deleteMilestone
+    deleteMilestone,
+    updateMilestonePublishStatus
 } = require("../controllers/milestoneController");
 
 // Public
@@ -19,5 +20,10 @@ router.get("/admin/all", protect, getAllMilestones);
 router.post("/", protect, createMilestone);
 router.put("/:id", protect, updateMilestone);
 router.delete("/:id", protect, deleteMilestone);
+router.patch(
+    "/:id/publish",
+    protect,
+    updateMilestonePublishStatus
+);
 
 module.exports = router;
