@@ -1,0 +1,460 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* The #root prefix lets these rules win over MUI's generated styles */
+
+:root {
+    --navy: #080d18;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --blue: #175cdc;
+    --blue-dark: #1249b3;
+    --blue-soft: #eaf1fd;
+    --line: #e2e8f0;
+    --surface: #f6f8fb;
+    --white: #ffffff;
+    --font: "Inter", "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--white);
+}
+
+#root .MuiTypography-root,
+#root .MuiButton-root,
+#root .MuiInputBase-root,
+#root .MuiFormLabel-root,
+#root .MuiTableCell-root,
+#root .MuiChip-root { font-family: var(--font); }
+
+#root .MuiTypography-h4,
+#root .MuiTypography-h5 { letter-spacing: -0.02em; font-weight: 700; }
+
+/* ---------- Buttons ---------- */
+#root .MuiButton-root {
+    text-transform: none;
+    font-weight: 600;
+    border-radius: 8px;
+    letter-spacing: 0;
+}
+
+#root .MuiButton-contained {
+    background: var(--blue);
+    color: var(--white);
+    box-shadow: none;
+    padding: 10px 22px;
+}
+
+#root .MuiButton-contained:hover { background: var(--blue-dark); }
+#root .MuiButton-contained.Mui-disabled { background: #a9bfe8; }
+
+#root .MuiButton-outlined {
+    color: var(--blue);
+    border-color: var(--line);
+    padding: 9px 20px;
+}
+
+#root .MuiButton-outlined:hover {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+}
+
+#root .MuiButton-text { color: var(--blue); }
+
+#root :is(a, button):focus-visible {
+    outline: 3px solid #8ab0f5;
+    outline-offset: 2px;
+}
+
+/* ---------- Form fields ---------- */
+#root .MuiOutlinedInput-root {
+    border-radius: 10px;
+    background: var(--white);
+}
+
+#root .MuiOutlinedInput-notchedOutline { border-color: var(--line); }
+#root .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline { border-color: #a8b8d0; }
+#root .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border-color: var(--blue); }
+#root .MuiFormLabel-root.Mui-focused { color: var(--blue); }
+
+#root .MuiSwitch-switchBase.Mui-checked { color: var(--blue); }
+#root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track { background: var(--blue); }
+
+#root .MuiAlert-root { border-radius: 10px; margin-bottom: 12px; }
+
+/* ---------- Website navbar ---------- */
+#root .MuiAppBar-root {
+    background: var(--white);
+    box-shadow: none;
+    border-bottom: 1px solid var(--line);
+}
+
+#root .navbar-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    min-height: 84px;
+    width: 100%;
+    max-width: 1248px;
+    margin: 0 auto;
+}
+
+#root .navbar-container > .MuiTypography-root { color: var(--ink); }
+
+#root .navbar-links { display: flex; flex-wrap: wrap; gap: 28px; }
+
+#root .navbar-links .MuiButton-root {
+    min-width: 0;
+    padding: 8px 2px;
+    color: #334155;
+    font-size: 15px;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+}
+
+#root .navbar-links .MuiButton-root:hover {
+    color: var(--blue);
+    background: transparent;
+    border-bottom-color: var(--blue);
+}
+
+/* ---------- Website footer ---------- */
+#root .website-footer {
+    background: var(--navy);
+    color: #aab4c5;
+    padding: 72px 0 28px;
+}
+
+#root .website-footer .MuiTypography-h5,
+#root .website-footer .MuiTypography-h6 { color: var(--white); }
+
+#root .website-footer .MuiTypography-h6 { font-weight: 600; margin-bottom: 14px; }
+
+#root .website-footer a {
+    display: inline-block;
+    padding: 4px 0;
+    color: #aab4c5;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+#root .website-footer a + br { line-height: 1.4; }
+#root .website-footer a:hover { color: var(--white); }
+
+#root .website-footer .MuiContainer-root > .MuiTypography-root {
+    border-top: 1px solid #1e293b;
+    padding-top: 24px;
+    font-size: 14px;
+}
+
+/* ---------- Admin layout ---------- */
+#root .admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background: var(--surface);
+}
+
+#root .admin-sidebar { width: 260px; flex-shrink: 0; }
+
+#root .admin-sidebar .MuiDrawer-paper {
+    width: 260px;
+    background: var(--navy);
+    color: var(--white);
+    border: 0;
+}
+
+#root .admin-sidebar .MuiToolbar-root {
+    min-height: 76px;
+    font-size: 19px;
+    letter-spacing: 0.02em;
+    border-bottom: 1px solid #1e293b;
+}
+
+#root .admin-sidebar .MuiList-root { padding: 16px 12px; }
+
+#root .admin-sidebar .MuiListItemButton-root {
+    border-radius: 8px;
+    margin-bottom: 4px;
+    color: #aab4c5;
+}
+
+#root .admin-sidebar .MuiListItemButton-root:hover {
+    background: #162033;
+    color: var(--white);
+}
+
+#root .admin-sidebar .MuiListItemButton-root.active {
+    background: var(--blue);
+    color: var(--white);
+}
+
+#root .admin-sidebar .MuiListItemText-primary { font: 500 15px var(--font); }
+
+#root .admin-content { flex: 1; min-width: 0; padding: 32px; }
+
+/* There is no top AppBar in admin, so hide the empty spacer */
+#root .admin-content > .MuiToolbar-root { display: none; }
+
+/* ---------- Admin cards, panels and tables ---------- */
+#root .admin-content .MuiPaper-root:not(.MuiAlert-root) {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+#root .admin-card { height: 100%; transition: border-color 0.2s; }
+#root .admin-content .admin-card:hover { border-color: var(--blue); }
+#root .admin-card .MuiCardContent-root { padding: 24px; }
+#root .admin-card .MuiTypography-body1 { color: var(--muted); font-size: 14px; }
+#root .admin-card .MuiTypography-h4 { color: var(--ink); }
+
+#root .MuiTableHead-root .MuiTableCell-root {
+    background: #f1f5f9;
+    color: #475569;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#root .MuiTableCell-root { border-color: var(--line); padding: 14px 18px; }
+#root .MuiTableBody-root .MuiTableRow-root:hover { background: #f8faff; }
+#root .MuiTableBody-root .MuiTableRow-root:last-child .MuiTableCell-root { border-bottom: 0; }
+
+#root .MuiChip-root {
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    font-weight: 600;
+}
+
+/* ---------- Admin login ---------- */
+body:has(.admin-login) { background: var(--navy); }
+
+#root .admin-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#root .admin-login .MuiPaper-root {
+    border-radius: 16px;
+    border-top: 5px solid var(--blue);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+    #root .navbar-container { justify-content: center; padding-block: 12px; }
+    #root .navbar-links { gap: 20px; }
+
+    #root .admin-layout { flex-direction: column; }
+    #root .admin-sidebar { width: 100%; }
+
+    #root .admin-sidebar .MuiDrawer-paper { position: static; width: 100%; }
+    #root .admin-sidebar .MuiList-root { display: flex; overflow-x: auto; padding: 10px; }
+    #root .admin-sidebar .MuiListItemButton-root { flex: 0 0 auto; margin: 0 4px 0 0; }
+
+    #root .admin-content { padding: 18px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
+
+/* =========================================================
+   Public website: colourful layout
+   ========================================================= */
+:root {
+    --violet: #6d3df5;
+    --teal: #0ea5a4;
+    --orange: #ff7a45;
+    --gradient: linear-gradient(120deg, var(--blue), var(--violet));
+}
+
+html { scroll-behavior: smooth; }
+#root main { overflow-x: clip; }
+
+#root main .MuiButton-contained { background: var(--gradient); }
+#root main .MuiButton-contained:hover { filter: brightness(1.1); }
+#root main .MuiButton-contained.Mui-disabled { opacity: 0.55; }
+
+#root .navbar-container { min-height: 70px; }
+#root .navbar-container > .MuiTypography-root {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ---------- Hero ---------- */
+#root .hero-section {
+    padding: 88px 0 112px;
+    color: var(--white);
+    background:
+        radial-gradient(circle at 88% 15%, rgba(14, 165, 164, 0.55), transparent 38%),
+        radial-gradient(circle at 70% 100%, rgba(255, 122, 69, 0.4), transparent 35%),
+        linear-gradient(120deg, #0b1230 0%, #1b2a7a 55%, #4b23a8 100%);
+}
+
+#root .hero-label {
+    color: #6ee7e0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+#root .hero-heading {
+    max-width: 760px;
+    margin: 14px 0 18px;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+}
+
+#root .hero-description {
+    max-width: 600px;
+    margin-bottom: 30px;
+    color: #d5dbf5;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+#root .hero-section .MuiButton-outlined {
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.55);
+}
+#root .hero-section .MuiButton-outlined:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* ---------- Sections ---------- */
+#root .home-section { padding-top: 64px; padding-bottom: 64px; }
+#root section.home-section { text-align: center; }
+#root section.home-section .MuiCard-root { text-align: left; }
+#root section.home-section > .MuiButton-text { margin-top: 18px; }
+
+#root .section-title { margin-bottom: 32px; text-align: center; }
+#root .section-title .MuiTypography-h3,
+#root main .home-section > .MuiTypography-h3 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+#root .section-title::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 5px;
+    margin: 14px auto 0;
+    border-radius: 9px;
+    background: linear-gradient(90deg, var(--blue), var(--violet), var(--orange));
+}
+
+/* ---------- Stats (overlapping colour tiles) ---------- */
+#root .stats-section { padding: 8px 0; }
+#root .stats-section > .MuiGrid-root > .MuiBox-root {
+    height: 100%;
+    padding: 24px 12px;
+    border-radius: 18px;
+    color: var(--white);
+    background: var(--gradient);
+}
+#root .stats-section > :nth-child(2) > .MuiBox-root { background: linear-gradient(120deg, #7c3aed, #db2777); }
+#root .stats-section > :nth-child(3) > .MuiBox-root { background: linear-gradient(120deg, #0f766e, #0284c7); }
+#root .stats-section > :nth-child(4) > .MuiBox-root { background: linear-gradient(120deg, #c2410c, #be123c); }
+#root .stats-section .MuiTypography-root { color: var(--white); }
+#root .stats-section .MuiTypography-h3 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+
+/* ---------- Cards ---------- */
+#root main .MuiCard-root {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(30, 41, 100, 0.08);
+}
+
+#root .project-card,
+#root .testimonial-card { height: 100%; transition: transform 0.25s, box-shadow 0.25s; }
+
+#root main .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(75, 35, 168, 0.18);
+}
+#root .project-card .MuiCardContent-root { padding: 22px; }
+#root .project-card img { object-fit: cover; }
+
+#root main .testimonial-card { border-top: 5px solid var(--violet); }
+#root main .MuiGrid-root:nth-child(2) > .testimonial-card { border-top-color: var(--teal); }
+#root main .MuiGrid-root:nth-child(3) > .testimonial-card { border-top-color: var(--orange); }
+
+#root main .admin-card { border-top: 5px solid var(--blue); }
+#root main .MuiGrid-root:nth-child(2) > .admin-card { border-top-color: var(--teal); }
+
+#root .MuiChip-colorSuccess { background: #dcfce7; color: #166534; }
+
+/* ---------- Call to action ---------- */
+#root .home-cta {
+    margin: 24px 0 64px;
+    padding: 48px 24px;
+    border-radius: 24px;
+    text-align: center;
+    color: var(--white);
+    background: linear-gradient(120deg, #1d4ed8, #6d28d9 55%, #be185d);
+}
+#root .home-cta .MuiTypography-h3 {
+    margin-bottom: 24px;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 800;
+}
+#root main .home-cta .MuiButton-contained { background: var(--white); color: var(--violet); }
+
+/* ---------- Projects tabs and details ---------- */
+#root .MuiTabs-indicator { display: none; }
+#root .MuiTab-root {
+    min-height: 40px;
+    margin-right: 10px;
+    border-radius: 99px;
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    font: 600 14px var(--font);
+    text-transform: none;
+}
+#root .MuiTab-root.Mui-selected { background: var(--gradient); color: var(--white); }
+
+#root .project-detail-image {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+/* ---------- Compact footer ---------- */
+#root .website-footer {
+    padding: 28px 0 14px;
+    background: linear-gradient(120deg, #0b1230, #25165c 60%, #0b3b50);
+    border-top: 4px solid;
+    border-image: linear-gradient(90deg, var(--blue), var(--violet), var(--orange), var(--teal)) 1;
+}
+#root .website-footer .MuiGrid-container { row-gap: 18px; }
+#root .website-footer .MuiTypography-root { margin-top: 0; font-size: 14px; line-height: 1.6; }
+#root .website-footer .MuiTypography-h5 { font-size: 20px; margin-bottom: 6px; }
+#root .website-footer .MuiTypography-h6 { font-size: 15px; margin-bottom: 6px; color: #6ee7e0; }
+
+#root .website-footer br { display: none; }
+#root .website-footer a { min-width: 45%; padding: 2px 0; font-size: 14px; }
+
+#root .website-footer .MuiContainer-root > .MuiTypography-root {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    #root .hero-section { padding: 56px 0 72px; }
+    #root .hero-section .MuiButton-root { margin: 0 8px 10px 0; }
+    #root .home-section { padding-top: 40px; padding-bottom: 40px; }
+}
