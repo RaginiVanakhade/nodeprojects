@@ -10,6 +10,8 @@ const enquiryRoutes = require("./routes/enquiryRoutes");
 const testimonialRoutes = require("./routes/testimonialRoutes");
 const companyRoutes = require("./routes/companyRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
+const milestoneRoutes = require("./routes/milestoneRoutes");
+const teamRoutes = require("./routes/teamRoutes");
 
 dotenv.config();
 
@@ -22,6 +24,8 @@ app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/testimonials", testimonialRoutes);
 app.use("/api/content/company", companyRoutes);
 app.use("/api/admin/dashboard", dashboardRoutes);
+app.use("/api/milestones", milestoneRoutes);
+app.use("/api/team", teamRoutes);
 
 // MongoDB Connection
 connectDB();
