@@ -1,71 +1,41 @@
-import {
-    Box,
-    Container,
-    Typography,
-    Grid
-} from "@mui/material";
-
 import { Link } from "react-router-dom";
-
 import { useCompany } from "../../hooks/useCompany";
+import "../../styles/footer.css";
 
 const Footer = () => {
-
     const { data } = useCompany();
-
     const company = data?.company || {};
 
     return (
-        <Box className="website-footer">
+        <footer className="site-footer">
+            <div className="site-footer-inner">
+                <div className="site-footer-top">
+                    <div>
+                        <strong className="site-footer-brand">BRAND BUGZZ</strong>
+                        <p>{company.description}</p>
+                    </div>
 
-            <Container maxWidth="lg">
-
-                <Grid container spacing={4}>
-
-                    <Grid size={{ xs: 12, md: 4 }}>
-                        <Typography variant="h5" fontWeight={700}>
-                            BRAND BUGZZ
-                        </Typography>
-
-                        <Typography mt={2}>
-                            {company.description}
-                        </Typography>
-                    </Grid>
-
-                    <Grid size={{ xs: 12, md: 4 }}>
-                        <Typography variant="h6">
-                            Quick Links
-                        </Typography>
-
+                    <nav aria-label="Footer">
                         <Link to="/">Home</Link>
-                        <br />
                         <Link to="/about">About</Link>
-                        <br />
                         <Link to="/projects">Projects</Link>
-                        <br />
                         <Link to="/contact">Contact</Link>
-                    </Grid>
+                    </nav>
 
-                    <Grid size={{ xs: 12, md: 4 }}>
-                        <Typography variant="h6">
-                            Contact
-                        </Typography>
+                    <Link to="/contact" className="site-footer-cta">
+                        Book a site visit
+                    </Link>
+                </div>
 
-                        <Typography>{company.phone}</Typography>
-                        <Typography>{company.email}</Typography>
-                        <Typography>{company.address}</Typography>
-                    </Grid>
+                <address>
+                    {company.phone && <a href={`tel:${company.phone}`}>{company.phone}</a>}
+                    {company.email && <a href={`mailto:${company.email}`}>{company.email}</a>}
+                    {company.address && <span>{company.address}</span>}
+                </address>
 
-                </Grid>
-
-                <Typography sx={{ textAlign: "center", mt: 5 }}>
-                    © {new Date().getFullYear()} Brand Bugzz.
-                    All Rights Reserved.
-                </Typography>
-
-            </Container>
-
-        </Box>
+                <small>© {new Date().getFullYear()} Brand Bugzz. All rights reserved.</small>
+            </div>
+        </footer>
     );
 };
 
