@@ -49,7 +49,9 @@ const ProjectDetails = () => {
                     </div>
 
                     <div className="pd-info">
-                        <span className="pd-status">{project.status}</span>
+                        <span className={`pd-status pd-status-${String(project.status || "").toLowerCase()}`}>
+                            {project.status}
+                        </span>
                         <h1>{project.title}</h1>
                         <p>{project.location}</p>
                         <strong>{project.price || "Contact us for pricing"}</strong>

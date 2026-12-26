@@ -35,15 +35,18 @@
     height: 100%;
     overflow: hidden;
     border: 0;
-    border-radius: 56px 18px 18px 18px;
+    border-radius: 24px;
     background: #fff;
-    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.09);
     transition: transform 0.25s, box-shadow 0.25s;
 }
 #root main .projects-page .MuiCard-root:hover { transform: translateY(-6px); box-shadow: 0 22px 48px rgba(15, 23, 42, 0.18); }
-#root main .projects-page .MuiCard-root img { width: 100%; height: 250px; object-fit: cover; }
-#root .projects-page .MuiCardContent-root { flex: 1; padding: 24px; }
-#root main .projects-page .MuiCard-root .MuiButton-contained { background: #0f172a; color: #fff; }
+#root main .projects-page .project-card .MuiCardContent-root { flex: 1; display: flex; flex-direction: column; padding: 22px 24px 24px; }
+#root .projects-page .project-card-title { margin-bottom: 6px; color: #111827; letter-spacing: -0.02em; }
+#root .projects-page .project-card-location { color: #64748b; font-size: 14px; }
+#root .projects-page .project-card-price { margin-top: 16px; color: #0f766e; font-size: 1.25rem; font-weight: 800; }
+#root main .projects-page .project-card-price + .project-card-button { margin-top: 18px; }
+#root main .projects-page .project-card-location + .project-card-button { margin-top: auto; }
 
 #root .projects-empty { padding: 56px 24px; border-radius: 24px; background: #fff; text-align: center; }
 #root .projects-empty h2 { margin: 0 0 8px; }

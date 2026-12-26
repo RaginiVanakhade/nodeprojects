@@ -1,4 +1,5 @@
 import {
+    Box,
     Card,
     CardMedia,
     CardContent,
@@ -11,43 +12,46 @@ import { Link } from "react-router-dom";
 
 import { getImageUrl } from "../../utils/imageUrl";
 
+const getStatusClass = (status) =>
+    `project-status-${String(status || "").toLowerCase()}`;
+
 const ProjectCard = ({ project }) => {
+    const price = project.price
+        ? String(project.price).replace(/[₹$€£¥]/g, "").trim()
+        : "";
 
     return (
         <Card className="project-card">
 
-            <CardMedia
-                component="img"
-                height="220"
-                image={getImageUrl(project.images?.[0]?.url)}
-                alt={project.title}
-            />
-
-            <CardContent>
-
+            <Box className="project-card-media">
+                <CardMedia
+                    component="img"
+                    image={getImageUrl(project.images?.[0]?.url)}
+                    alt={project.title}
+                />
                 <Chip
+                    className={`project-status-chip ${getStatusClass(project.status)}`}
                     label={project.status}
-                    color="primary"
                     size="small"
                 />
+            </Box>
 
-                <Typography variant="h6" mt={2} fontWeight={700}>
+            <CardContent>
+                <Typography className="project-card-title" variant="h6" fontWeight={700}>
                     {project.title}
                 </Typography>
 
-                <Typography color="text.secondary">
+                <Typography className="project-card-location" color="text.secondary">
                     {project.location}
                 </Typography>
 
-                <Typography mt={1}>
-                    {project.price}
-                </Typography>
+                {price && <Typography className="project-card-price">{price}</Typography>}
 
                 <Button
                     component={Link}
                     to={`/projects/${project.slug || project._id}`}
-                    sx={{ mt: 2 }}
                     variant="contained"
+                    className="project-card-button"
                 >
                     View Details
                 </Button>

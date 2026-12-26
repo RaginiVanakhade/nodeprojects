@@ -28,6 +28,12 @@ import {
     usePublishProject
 } from "../../../hooks/useProjects";
 
+const STATUS_COLORS = {
+    Upcoming: "secondary",
+    Ongoing: "error",
+    Completed: "success"
+};
+
 const ProjectList = () => {
 
     const navigate = useNavigate();
@@ -89,12 +95,18 @@ const ProjectList = () => {
                                 <TableCell>{project.location}</TableCell>
 
                                 <TableCell>
-                                    <Chip label={project.status} />
+                                    <Chip
+                                        label={project.status}
+                                        color={STATUS_COLORS[project.status] || "default"}
+                                        variant="outlined"
+                                    />
                                 </TableCell>
 
                                 <TableCell>
                                     <Button
                                         size="small"
+                                        color={project.isPublished ? "warning" : "success"}
+                                        variant={project.isPublished ? "outlined" : "contained"}
                                         onClick={() => publishMutation.mutate({
                                             id: project._id,
                                             isPublished: !project.isPublished
