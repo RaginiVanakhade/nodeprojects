@@ -1,41 +1,65 @@
-import {
-    Container,
-    Typography,
-    Grid,
-    Card,
-    CardContent,
-    CardMedia,
-    Box
-} from "@mui/material";
+import { Link } from "react-router-dom";
 
 import { useCompany } from "../../hooks/useCompany";
 import { useMilestones } from "../../hooks/useMilestones";
 import { useTeam } from "../../hooks/useTeam";
 
-import SectionTitle from "../../components/websites/SectionTitle.jsx";
 import Loader from "../../components/common/Loader";
 import ErrorMessage from "../../components/common/ErrorMessage";
 import { getImageUrl } from "../../utils/imageUrl";
+import "../../styles/about.css";
+import aboutBannerImage from "../../assets/aboutbanner.avif";
+import aboutCallToActionImage from "../../assets/aboutcat.avif";
+import aboutCommercialImage from "../../assets/aboutcommersial.avif";
+import aboutMissionImage from "../../assets/aboutmission.avif";
+import aboutPlotsImage from "../../assets/aboutplot.avif";
+import aboutResidentialImage from "../../assets/aboutresidental.avif";
+import aboutVisionImage from "../../assets/aboutvision.avif";
+
+const IMAGES = {
+    banner: aboutBannerImage,
+    vision: aboutVisionImage,
+    mission: aboutMissionImage,
+    residential: aboutResidentialImage,
+    commercial: aboutCommercialImage,
+    plots: aboutPlotsImage,
+    cta: aboutCallToActionImage,
+};
+
+const bg = (url) => ({ "--img": `url("${url}")` });
+
+// Sample content: keep only what your company really offers
+const SERVICES = [
+    ["Residential apartments", "Well-planned homes with practical layouts, ventilation and natural light.", IMAGES.residential],
+    ["Commercial spaces", "Shops and offices designed for visibility, access and daily business use.", IMAGES.commercial],
+    ["Plotted developments", "Marked plots with planned roads and basic infrastructure for your own design.", IMAGES.plots],
+];
+
+const REASONS = [
+    ["Clear paperwork", "Project approvals, price details and agreements explained before you book."],
+    ["Quality construction", "Materials and workmanship checked at each stage of the build."],
+    ["Well-connected locations", "Sites chosen with schools, hospitals, transport and workplaces in mind."],
+    ["Support after booking", "Regular progress updates and help through to handover."],
+];
+
+const STEPS = [
+    ["Enquire", "Tell us your budget, preferred location and home size."],
+    ["Visit the site", "See the location, sample layout and construction progress."],
+    ["Check documents", "Review approvals, the price sheet and the draft agreement."],
+    ["Book your home", "Pay the booking amount and choose a payment schedule."],
+    ["Get your keys", "Inspect your home, complete registration and move in."],
+];
 
 const About = () => {
-
     const companyQuery = useCompany();
     const milestoneQuery = useMilestones();
     const teamQuery = useTeam();
 
-    if (
-        companyQuery.isLoading ||
-        milestoneQuery.isLoading ||
-        teamQuery.isLoading
-    ) {
+    if (companyQuery.isLoading || milestoneQuery.isLoading || teamQuery.isLoading) {
         return <Loader />;
     }
 
-    if (
-        companyQuery.isError ||
-        milestoneQuery.isError ||
-        teamQuery.isError
-    ) {
+    if (companyQuery.isError || milestoneQuery.isError || teamQuery.isError) {
         return <ErrorMessage message="Unable to load About Us." />;
     }
 
@@ -44,115 +68,104 @@ const About = () => {
     const team = teamQuery.data?.teamMembers || [];
 
     return (
-        <Container maxWidth="lg" className="home-section">
+        <div className="about-page">
+            <header className="ab-banner" style={bg(IMAGES.banner)}>
+                <h1>Places people are proud to call home</h1>
+                <p>Building trust through quality and innovation.</p>
+            </header>
 
-            <SectionTitle
-                title="About Our Company"
-                subtitle="Building trust through quality and innovation."
-            />
+            <section className="ab-intro">
+                <h2>{company.companyName}</h2>
+                <p>{company.description}</p>
+            </section>
 
-            <Typography variant="h4" fontWeight={700} mb={2}>
-                {company.companyName}
-            </Typography>
+            {[
+                ["Our vision", company.vision, IMAGES.vision],
+                ["Our mission", company.mission, IMAGES.mission],
+            ].map(([title, text, image]) => (
+                <section key={title} className="ab-wrap ab-row">
+                    <img src={image} alt="Furnished living room" />
+                    <div>
+                        <h2>{title}</h2>
+                        <p>{text}</p>
+                    </div>
+                </section>
+            ))}
 
-            <Typography component="p" sx={{ mb: 2 }}>
-                {company.description}
-            </Typography>
-
-            <Grid container spacing={3} sx={{ mt: 3 }}>
-
-                <Grid size={{ xs: 12, md: 6 }}>
-                    <Card className="admin-card">
-                        <CardContent>
-                            <Typography variant="h5" fontWeight={700}>
-                                Our Vision
-                            </Typography>
-
-                            <Typography mt={2}>
-                                {company.vision}
-                            </Typography>
-                        </CardContent>
-                    </Card>
-                </Grid>
-
-                <Grid size={{ xs: 12, md: 6 }}>
-                    <Card className="admin-card">
-                        <CardContent>
-                            <Typography variant="h5" fontWeight={700}>
-                                Our Mission
-                            </Typography>
-
-                            <Typography mt={2}>
-                                {company.mission}
-                            </Typography>
-                        </CardContent>
-                    </Card>
-                </Grid>
-
-            </Grid>
-
-            <Box mt={8}>
-                <SectionTitle
-                    title="Our Journey"
-                    subtitle="Our company milestones"
-                />
-
-                {milestones.map((item) => (
-                    <Card key={item._id} sx={{ mb: 2 }}>
-                        <CardContent>
-                            <Typography color="primary" fontWeight={700}>
-                                {item.year}
-                            </Typography>
-
-                            <Typography variant="h6">
-                                {item.title}
-                            </Typography>
-
-                            <Typography>
-                                {item.description}
-                            </Typography>
-                        </CardContent>
-                    </Card>
-                ))}
-            </Box>
-
-            <Box mt={8}>
-                <SectionTitle
-                    title="Our Leadership"
-                    subtitle="Meet our team"
-                />
-
-                <Grid container spacing={3}>
-                    {team.map((member) => (
-                        <Grid size={{ xs: 12, sm: 6, md: 4 }} key={member._id}>
-                            <Card>
-                                <CardMedia
-                                    component="img"
-                                    height="250"
-                                    image={getImageUrl(member.image)}
-                                    alt={member.name}
-                                />
-
-                                <CardContent>
-                                    <Typography variant="h6">
-                                        {member.name}
-                                    </Typography>
-
-                                    <Typography color="primary">
-                                        {member.designation}
-                                    </Typography>
-
-                                    <Typography mt={1}>
-                                        {member.description}
-                                    </Typography>
-                                </CardContent>
-                            </Card>
-                        </Grid>
+            <section className="ab-wrap">
+                <h2>What we build</h2>
+                <div className="ab-services">
+                    {SERVICES.map(([title, text, image]) => (
+                        <article key={title} style={bg(image)}>
+                            <h3>{title}</h3>
+                            <p>{text}</p>
+                        </article>
                     ))}
-                </Grid>
-            </Box>
+                </div>
+            </section>
 
-        </Container>
+            <section className="ab-band">
+                <div className="ab-wrap">
+                    <h2>Why buyers choose us</h2>
+                    <div className="ab-reasons">
+                        {REASONS.map(([title, text]) => (
+                            <article key={title}>
+                                <h3>{title}</h3>
+                                <p>{text}</p>
+                            </article>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            <section className="ab-wrap">
+                <h2>Your home buying journey</h2>
+                <ol className="ab-steps">
+                    {STEPS.map(([title, text]) => (
+                        <li key={title}>
+                            <h3>{title}</h3>
+                            <p>{text}</p>
+                        </li>
+                    ))}
+                </ol>
+            </section>
+
+            {milestones.length > 0 && (
+                <section className="ab-wrap">
+                    <h2>Our milestones</h2>
+                    <div className="ab-milestones">
+                        {milestones.map((item) => (
+                            <article key={item._id}>
+                                <span>{item.year}</span>
+                                <h3>{item.title}</h3>
+                                <p>{item.description}</p>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+            )}
+
+            {team.length > 0 && (
+                <section className="ab-wrap">
+                    <h2>Our leadership</h2>
+                    <div className="ab-team">
+                        {team.map((member) => (
+                            <article key={member._id}>
+                                <img src={getImageUrl(member.image)} alt={member.name} />
+                                <h3>{member.name}</h3>
+                                <strong>{member.designation}</strong>
+                                <p>{member.description}</p>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+            )}
+
+            <section className="ab-cta" style={bg(IMAGES.cta)}>
+                <h2>See our projects in person</h2>
+                <Link to="/contact">Book a site visit</Link>
+            </section>
+        </div>
     );
 };
 
