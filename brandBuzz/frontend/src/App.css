@@ -290,45 +290,6 @@ html { scroll-behavior: smooth; }
     color: transparent;
 }
 
-/* ---------- Hero ---------- */
-#root .hero-section {
-    padding: 88px 0 112px;
-    color: var(--white);
-    background:
-        radial-gradient(circle at 88% 15%, rgba(14, 165, 164, 0.55), transparent 38%),
-        radial-gradient(circle at 70% 100%, rgba(255, 122, 69, 0.4), transparent 35%),
-        linear-gradient(120deg, #0b1230 0%, #1b2a7a 55%, #4b23a8 100%);
-}
-
-#root .hero-label {
-    color: #6ee7e0;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-}
-
-#root .hero-heading {
-    max-width: 760px;
-    margin: 14px 0 18px;
-    font-size: clamp(2.4rem, 6vw, 4.2rem);
-    font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-}
-
-#root .hero-description {
-    max-width: 600px;
-    margin-bottom: 30px;
-    color: #d5dbf5;
-    font-size: 18px;
-    line-height: 1.7;
-}
-
-#root .hero-section .MuiButton-outlined {
-    color: var(--white);
-    border-color: rgba(255, 255, 255, 0.55);
-}
-#root .hero-section .MuiButton-outlined:hover { background: rgba(255, 255, 255, 0.12); }
 
 /* ---------- Sections ---------- */
 #root .home-section { padding-top: 64px; padding-bottom: 64px; }
@@ -431,27 +392,7 @@ html { scroll-behavior: smooth; }
     border-radius: 16px;
 }
 
-/* ---------- Compact footer ---------- */
-#root .website-footer {
-    padding: 28px 0 14px;
-    background: linear-gradient(120deg, #0b1230, #25165c 60%, #0b3b50);
-    border-top: 4px solid;
-    border-image: linear-gradient(90deg, var(--blue), var(--violet), var(--orange), var(--teal)) 1;
-}
-#root .website-footer .MuiGrid-container { row-gap: 18px; }
-#root .website-footer .MuiTypography-root { margin-top: 0; font-size: 14px; line-height: 1.6; }
-#root .website-footer .MuiTypography-h5 { font-size: 20px; margin-bottom: 6px; }
-#root .website-footer .MuiTypography-h6 { font-size: 15px; margin-bottom: 6px; color: #6ee7e0; }
 
-#root .website-footer br { display: none; }
-#root .website-footer a { min-width: 45%; padding: 2px 0; font-size: 14px; }
-
-#root .website-footer .MuiContainer-root > .MuiTypography-root {
-    margin-top: 18px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    font-size: 13px;
-}
 
 @media (max-width: 768px) {
     #root .hero-section { padding: 56px 0 72px; }
