@@ -1,0 +1,28 @@
+#root .pd-page { color: #0f172a; }
+#root .pd-wrap { max-width: 1100px; margin: 0 auto; padding: 20px 20px 48px; }
+#root .pd-back { color: #175cdc; font-size: 14px; font-weight: 600; text-decoration: none; }
+
+#root .pd-top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 36px; align-items: start; margin-top: 14px; }
+#root .pd-main { display: block; width: 100%; height: 360px; object-fit: cover; border-radius: 16px; }
+#root .pd-thumbs { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; }
+#root .pd-thumbs button { flex: 0 0 84px; height: 58px; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: 10px; background: none; cursor: pointer; }
+#root .pd-thumbs button.active { border-color: #175cdc; }
+#root .pd-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+#root .pd-status { display: inline-block; padding: 4px 14px; border-radius: 99px; background: #eaf1fd; color: #1249b3; font-size: 13px; font-weight: 700; }
+#root .pd-info h1 { margin: 12px 0 6px; font-size: clamp(1.8rem, 3.5vw, 2.5rem); line-height: 1.15; letter-spacing: -0.03em; }
+#root .pd-info p { margin: 0; color: #64748b; }
+#root .pd-info strong { display: block; margin: 20px 0; padding: 16px 0; border-block: 1px solid #e2e8f0; font-size: 28px; overflow-wrap: anywhere; }
+#root .pd-info a { display: block; padding: 13px; border-radius: 10px; background: #175cdc; color: #fff; font-weight: 600; text-align: center; text-decoration: none; }
+
+#root .pd-bottom { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 36px; margin-top: 32px; }
+#root .pd-bottom h2 { margin: 0 0 10px; font-size: 20px; }
+#root .pd-bottom p { margin: 0; color: #475569; line-height: 1.7; white-space: pre-line; }
+#root .pd-bottom ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+#root .pd-bottom li { padding: 8px 14px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f6f8fb; font-size: 14px; }
+
+@media (max-width: 800px) {
+    #root .pd-top,
+    #root .pd-bottom { grid-template-columns: 1fr; gap: 20px; }
+    #root .pd-main { height: 240px; }
+}

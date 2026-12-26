@@ -1,0 +1,57 @@
+#root .projects-page { min-height: 70vh; background: #f3f6fa; color: #0f172a; }
+
+#root .projects-banner {
+    padding: 88px 24px 120px;
+    text-align: center;
+    color: #fff;
+    background:
+        linear-gradient(rgba(9, 16, 32, 0.65), rgba(9, 16, 32, 0.75)),
+        url("https://images.pexels.com/photos/2497637/pexels-photo-2497637.jpeg?auto=compress&w=1920") center / cover,
+        #0f172a;
+}
+#root .projects-banner h1 { margin: 0 0 12px; font-size: clamp(2.3rem, 6vw, 4rem); letter-spacing: -0.04em; }
+#root .projects-banner p { margin: 0; color: #e2e8f0; font-size: 18px; }
+
+/* floating filter bar */
+#root .projects-filter {
+    position: relative;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    margin: -34px auto 0;
+    padding: 10px;
+    border-radius: 99px;
+    background: #fff;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+}
+#root main .projects-page .MuiTab-root { margin: 0 4px; padding: 10px 20px; background: transparent; color: #334155; }
+#root main .projects-page .MuiTab-root.Mui-selected { background: #0f172a; color: #fff; }
+
+#root .projects-wrap { max-width: 1248px; margin: 0 auto; padding: 56px 24px 88px; }
+
+/* project cards */
+#root main .projects-page .MuiCard-root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 0;
+    border-radius: 56px 18px 18px 18px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+#root main .projects-page .MuiCard-root:hover { transform: translateY(-6px); box-shadow: 0 22px 48px rgba(15, 23, 42, 0.18); }
+#root main .projects-page .MuiCard-root img { width: 100%; height: 250px; object-fit: cover; }
+#root .projects-page .MuiCardContent-root { flex: 1; padding: 24px; }
+#root main .projects-page .MuiCard-root .MuiButton-contained { background: #0f172a; color: #fff; }
+
+#root .projects-empty { padding: 56px 24px; border-radius: 24px; background: #fff; text-align: center; }
+#root .projects-empty h2 { margin: 0 0 8px; }
+#root .projects-empty p { margin: 0 0 24px; color: #52617a; }
+#root .projects-empty a { padding: 12px 28px; border-radius: 99px; background: #0f172a; color: #fff; font-weight: 600; text-decoration: none; }
+
+@media (max-width: 600px) {
+    #root .projects-banner { padding: 56px 16px 80px; }
+    #root .projects-filter { border-radius: 20px; }
+    #root .projects-wrap { padding: 36px 16px 56px; }
+}
