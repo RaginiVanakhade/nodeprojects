@@ -1,0 +1,51 @@
+#root .home-page { color: #0f172a; text-align: center; }
+#root .hm-wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+#root .home-page h2 { margin: 0 0 28px; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.03em; }
+#root .home-page section { padding-top: 56px; padding-bottom: 56px; }
+
+#root .hm-stats { padding-top: 24px; }
+#root .hm-stats .stats-section > .MuiGrid-root > .MuiBox-root { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; }
+#root .hm-stats .stats-section .MuiTypography-root { color: #0f172a; }
+
+#root .hm-about { max-width: 820px; }
+#root .home-page .hm-about h2 { margin-bottom: 14px; }
+#root .hm-about p { margin: 0 0 18px; color: #475569; font-size: 20px; line-height: 1.75; }
+#root .hm-about a { color: #175cdc; font-weight: 600; }
+
+#root .hm-band { background: #f3f6fa; }
+#root .hm-heading { margin-bottom: 28px; }
+#root .home-page .hm-heading h2 { margin-bottom: 8px; }
+#root .hm-heading a { color: #175cdc; font-weight: 600; text-decoration: none; }
+#root .hm-band .MuiGrid-container { justify-content: center; text-align: left; }
+#root main .home-page .MuiCard-root { height: 100%; border-radius: 16px; }
+
+#root .hm-steps { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; counter-reset: step; }
+#root .hm-steps li { counter-increment: step; position: relative; padding: 0 24px; }
+#root .hm-steps li::before {
+    content: counter(step);
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #175cdc;
+    color: #fff;
+    font-weight: 700;
+}
+#root .hm-steps li:not(:last-child)::after { content: ""; position: absolute; top: 23px; left: 50%; width: 100%; height: 2px; background: #d6e0f0; }
+#root .hm-steps h3 { margin: 0 0 6px; }
+#root .hm-steps p { margin: 0; color: #52617a; line-height: 1.7; }
+
+#root .home-page section:last-child { padding-top: 16px; }
+#root .hm-cta { padding: 40px 24px; border-radius: 20px; background: #0f172a; color: #fff; }
+#root .home-page .hm-cta h2 { margin-bottom: 22px; }
+#root .hm-cta a { display: inline-block; padding: 13px 32px; border-radius: 99px; background: #fff; color: #0f172a; font-weight: 700; text-decoration: none; }
+
+@media (max-width: 800px) {
+    #root .home-page section { padding-top: 40px; padding-bottom: 40px; }
+    #root .hm-steps { grid-template-columns: 1fr; gap: 28px; }
+    #root .hm-steps li::after { display: none; }
+}
