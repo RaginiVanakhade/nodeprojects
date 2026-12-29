@@ -16,9 +16,13 @@ const getStatusClass = (status) =>
     `project-status-${String(status || "").toLowerCase()}`;
 
 const ProjectCard = ({ project }) => {
-    const price = project.price
+    const rawPrice = project.price
         ? String(project.price).replace(/[₹$€£¥]/g, "").trim()
         : "";
+    const numericPrice = rawPrice.replace(/,/g, "");
+    const price = /^\d+(?:\.\d+)?$/.test(numericPrice)
+        ? new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 }).format(Number(numericPrice))
+        : rawPrice;
 
     return (
         <Card className="project-card">
@@ -45,7 +49,16 @@ const ProjectCard = ({ project }) => {
                     {project.location}
                 </Typography>
 
-                {price && <Typography className="project-card-price">{price}</Typography>}
+                {price && (
+                    <Box className="project-card-price">
+                        <Typography component="span" className="project-card-price-label">
+                            Price
+                        </Typography>
+                        <Typography component="span" className="project-card-price-value">
+                            ₹ {price}
+                        </Typography>
+                    </Box>
+                )}
 
                 <Button
                     component={Link}
