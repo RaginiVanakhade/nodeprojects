@@ -58,16 +58,19 @@ export const updateProjectPublish = async ({ id, isPublished }) => {
 };
 
 // Upload Images
-export const uploadProjectImages = async ({ id, files }) => {
+export const uploadProjectImages = async ({ id, images }) => {
     const formData = new FormData();
 
-    files.forEach((file) => {
+    images.forEach((file) => {
         formData.append("images", file);
     });
 
     const response = await axiosInstance.post(
         `/projects/${id}/images`,
-        formData
+        formData,
+        {
+            headers: { "Content-Type": "multipart/form-data" }
+        }
     );
 
     return response.data;

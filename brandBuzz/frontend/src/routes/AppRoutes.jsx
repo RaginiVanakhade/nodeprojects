@@ -13,8 +13,8 @@ import Contact from "../pages/website/Contact";
 import Login from "../pages/admin/Login";
 import Dashboard from "../pages/admin/Dashboard";
 
-import ProjectList from "../pages/admin/projects/ProjectList";
-import ProjectForm from "../pages/admin/projects/ProjectForm";
+import ProjectList from "../pages/admin/Projects/ProjectList";
+import ProjectForm from "../pages/admin/Projects/ProjectForm";
 
 import EnquiryList from "../pages/admin/enquiries/EnquiryList";
 import EnquiryDetails from "../pages/admin/enquiries/EnquiryDetails";
