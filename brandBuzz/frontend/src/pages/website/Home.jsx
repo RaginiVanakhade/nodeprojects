@@ -12,6 +12,7 @@ import StatsSection from "../../components/websites/StatsSection.jsx";
 import Loader from "../../components/common/Loader";
 import ErrorMessage from "../../components/common/ErrorMessage";
 import "../../styles/hero.css";
+import AboutSection from "../../components/websites/abouthome.jsx";
 
 const STEPS = [
     ["Explore", "Browse our projects and shortlist the homes that suit you."],
@@ -42,11 +43,7 @@ const Home = () => {
                 <StatsSection />
             </div>
 
-            <section className="hm-wrap hm-about">
-                <h2>About our company</h2>
-                <p>{company.vision || "Creating spaces for better living."}</p>
-                <Link to="/about">Know more about us</Link>
-            </section>
+           <div><AboutSection/></div>
 
             {projects.length > 0 && (
                 <section className="hm-band">

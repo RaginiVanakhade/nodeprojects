@@ -14,11 +14,11 @@ import aboutCommercialImage from "../../assets/aboutcommersial.avif";
 import aboutMissionImage from "../../assets/aboutmission.avif";
 import aboutPlotsImage from "../../assets/aboutplot.avif";
 import aboutResidentialImage from "../../assets/aboutresidental.avif";
-import aboutVisionImage from "../../assets/aboutvision.avif";
+// import aboutVisionImage from "../../assets/aboutvision.avif";
 
 const IMAGES = {
     banner: aboutBannerImage,
-    vision: aboutVisionImage,
+    // vision: aboutVisionImage,
     mission: aboutMissionImage,
     residential: aboutResidentialImage,
     commercial: aboutCommercialImage,

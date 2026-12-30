@@ -1,0 +1,72 @@
+@import url("https://fonts.googleapis.com/css2?family=Marcellus&display=swap");
+
+#root .stats-section {
+    padding: 72px 5vw;
+    background: radial-gradient(circle at top, #1c3d5f, #0b1f33 70%);
+}
+
+#root .stats-section .stats-grid { max-width: 1100px; margin: 0 auto; }
+
+#root .stats-section .stat-card {
+    height: 100%;
+    box-sizing: border-box;
+    padding: 34px 12px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 106, 0.35);
+    border-top: 4px solid #d4af6a;
+    border-radius: 10px;
+    transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+}
+
+#root .stats-section .stat-card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+}
+
+#root .stats-section .stat-number {
+    color: #fff;
+    font-family: "Marcellus", Georgia, serif;
+    font-size: clamp(2.3rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+#root .stats-section .stat-number span { color: #d4af6a; }
+
+#root .stats-section .stat-label {
+    margin-top: 10px;
+    color: #c5d1de;
+    font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #root .stats-section .stat-card { transition: none; }
+    #root .stats-section .stat-card:hover { transform: none; }
+}
+
+/* Light style */
+#root .stats-section { padding: 64px 5vw; background: #fff; }
+
+#root .stats-section .stats-grid {
+    padding: 12px 0;
+    border-block: 1px solid #e6dcc6;
+}
+
+#root .stats-section .stat-card {
+    padding: 28px 12px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+#root .stats-section .stat-card:hover {
+    transform: none;
+    background: #faf6ec;
+    box-shadow: none;
+}
+
+#root .stats-section .stat-number { color: #0b1f33; }
+#root .stats-section .stat-number span { color: #a47e35; }
+#root .stats-section .stat-label { color: #56657a; }
