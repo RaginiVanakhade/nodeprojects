@@ -1,0 +1,182 @@
+#root .site-navbar.MuiAppBar-root {
+    z-index: 1200;
+    border-bottom: 1px solid rgba(20, 43, 59, 0.1);
+    background: rgba(255, 255, 255, 0.94);
+    color: #142b3b;
+    box-shadow: 0 8px 28px rgba(20, 43, 59, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+#root .site-navbar-home.MuiAppBar-root {
+    border-bottom-color: rgba(226, 196, 135, 0.25);
+    background: rgba(15, 35, 48, 0.92);
+    color: #fff;
+}
+
+#root .site-navbar .navbar-container {
+    display: flex;
+    width: min(1240px, calc(100% - 48px));
+    min-height: 78px;
+    justify-content: space-between;
+    gap: 28px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+#root .site-navbar .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #142b3b;
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+#root .site-navbar-home .navbar-brand {
+    color: #fff;
+}
+
+#root .site-navbar .navbar-brand-mark {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid #bd9144;
+    border-radius: 4px;
+    color: #a47e3e;
+    font-family: Georgia, serif;
+    font-size: 0.9rem;
+    letter-spacing: 0;
+}
+
+#root .site-navbar-home .navbar-brand-mark {
+    color: #e2c487;
+}
+
+#root .navbar-brand-name strong {
+    color: #a47e3e;
+    font-weight: 900;
+}
+
+#root .site-navbar-home .navbar-brand-name strong {
+    color: #e2c487;
+}
+
+#root .site-navbar .navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#root .site-navbar .navbar-links .MuiButton-root {
+    position: relative;
+    min-width: 0;
+    padding: 10px 14px;
+    border-radius: 4px;
+    color: #52616b;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+#root .site-navbar-home .navbar-links .MuiButton-root {
+    color: #d4dce1;
+}
+
+#root .site-navbar .navbar-links .MuiButton-root:hover {
+    background: rgba(164, 126, 62, 0.1);
+    color: #80602b;
+}
+
+#root .site-navbar-home .navbar-links .MuiButton-root:hover {
+    background: rgba(226, 196, 135, 0.12);
+    color: #f2dba9;
+}
+
+#root .site-navbar .navbar-links .MuiButton-root.is-active {
+    background: rgba(164, 126, 62, 0.12);
+    color: #80602b;
+}
+
+#root .site-navbar-home .navbar-links .MuiButton-root.is-active {
+    background: rgba(226, 196, 135, 0.14);
+    color: #f2dba9;
+}
+
+#root .site-navbar .navbar-links .MuiButton-root:focus-visible,
+#root .site-navbar .navbar-brand:focus-visible {
+    outline: 3px solid #bd9144;
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    #root .site-navbar .navbar-container {
+        width: calc(100% - 32px);
+        min-height: 70px;
+        gap: 16px;
+    }
+
+    #root .site-navbar .navbar-brand {
+        font-size: 1rem;
+    }
+
+    #root .site-navbar .navbar-brand-mark {
+        width: 38px;
+        height: 38px;
+    }
+
+    #root .site-navbar .navbar-links {
+        gap: 2px;
+    }
+
+    #root .site-navbar .navbar-links .MuiButton-root {
+        padding: 9px 10px;
+        font-size: 0.84rem;
+    }
+}
+
+@media (max-width: 520px) {
+    #root .site-navbar .navbar-container {
+        min-height: 0;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 0 8px;
+    }
+
+    #root .site-navbar .navbar-brand {
+        gap: 8px;
+        font-size: 0.94rem;
+    }
+
+    #root .site-navbar .navbar-brand-mark {
+        width: 32px;
+        height: 32px;
+        font-size: 0.78rem;
+    }
+
+    #root .site-navbar .navbar-links {
+        width: 100%;
+        justify-content: center;
+    }
+
+    #root .site-navbar .navbar-links .MuiButton-root {
+        padding: 7px 10px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #root .site-navbar *,
+    #root .site-navbar *::before,
+    #root .site-navbar *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
