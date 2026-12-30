@@ -1,48 +1,52 @@
-import { Box, Container, Typography, Button } from "@mui/material";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../../styles/nav.css";
-import heroSectionImage from "../../assets/herosection.avif";
+import photo1 from "../../assets/one.jpg";
+import photo2 from "../../assets/two.avif";
+import photo3 from "../../assets/three.jpg";
 
-const HERO_IMAGE = heroSectionImage;
-
-// Sample values: replace with your real project details
-const SAMPLE_HIGHLIGHTS = [
-    { value: "2 & 3 BHK", label: "Apartments" },
-    { value: "20+", label: "Amenities" },
-    { value: "2028", label: "Possession" },
+// Sample text: replace with your real details
+const SLIDES = [
+    { image: photo1, name: "Exterior", title: "Homes designed around your life" },
+    { image: photo2, name: "Interior", title: "Bright rooms with space to breathe" },
+    { image: photo3, name: "Amenities", title: "Weekends without leaving home" },
 ];
 
 const HeroSection = ({ company }) => {
-    const highlights = company?.highlights || SAMPLE_HIGHLIGHTS;
+    const [active, setActive] = useState(0);
+
+    // Changes the background automatically every 5 seconds
+    useEffect(() => {
+        const timer = setInterval(() => setActive((i) => (i + 1) % SLIDES.length), 5000);
+        return () => clearInterval(timer);
+    }, []);
 
     return (
-        <Box className="hero-banner" style={{ "--hero-image": `url("${HERO_IMAGE}")` }}>
-            <Container maxWidth="lg">
-                <Typography variant="h1" className="hero-title">
-                    {company?.companyName || "BrandBuzz Developers"}
-                </Typography>
+        <section className="slider-hero">
+            {SLIDES.map((slide, i) => (
+                <div
+                    key={slide.name}
+                    aria-hidden="true"
+                    className={`slide ${i === active ? "is-active" : ""}`}
+                    style={{ backgroundImage: `url("${slide.image}")` }}
+                />
+            ))}
 
-                <Typography className="hero-subtitle">
-                    {company?.description || "Homes designed around the way you live"}
-                </Typography>
+            <div className="slider-text">
+                <p>{company?.companyName || "BrandBuzz Developers"}</p>
+                <h1>{SLIDES[active].title}</h1>
+                <Link to="/contact" className="slider-primary">Book a site visit</Link>
+                <Link to="/projects" className="slider-secondary">View projects</Link>
+            </div>
 
-                <Box className="hero-highlights">
-                    {highlights.map((item) => (
-                        <div key={item.label}>
-                            <strong>{item.value}</strong>
-                            <span>{item.label}</span>
-                        </div>
-                    ))}
-                </Box>
-
-                <Button component={Link} to="/contact" variant="contained" className="hero-cta">
-                    Enquire now
-                </Button>
-                <Button component={Link} to="/projects" className="hero-link">
-                    Explore projects
-                </Button>
-            </Container>
-        </Box>
+            <div className="slider-labels" aria-hidden="true">
+                {SLIDES.map((slide, i) => (
+                    <span key={slide.name} className={i === active ? "is-active" : ""}>
+                        {slide.name}
+                    </span>
+                ))}
+            </div>
+        </section>
     );
 };
 
