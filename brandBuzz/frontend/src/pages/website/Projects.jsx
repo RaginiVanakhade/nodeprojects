@@ -8,6 +8,7 @@ import ProjectCard from "../../components/websites/ProjectCard.jsx";
 import Loader from "../../components/common/Loader";
 import ErrorMessage from "../../components/common/ErrorMessage";
 import "../../styles/project.css";
+import projectBannerImage from "../../assets/herosection.avif";
 
 const STATUSES = ["All", "Ongoing", "Completed", "Upcoming"];
 
@@ -25,9 +26,16 @@ const Projects = () => {
 
     return (
         <div className="projects-page">
-            <header className="projects-banner">
-                <h1>Our projects</h1>
-                <p>Explore our residential and commercial developments.</p>
+            <header
+                className="projects-banner"
+                style={{ "--img": `url("${projectBannerImage}")` }}
+            >
+                <div className="projects-banner-content">
+                    <p className="projects-eyebrow">FIND YOUR PLACE</p>
+                    <h1>Spaces for the life you want to live.</h1>
+                    <p>Explore our residential and commercial projects, and find a place that feels right for you.</p>
+                    <Link to="/contact" className="projects-banner-link">Talk to our team <span aria-hidden="true">→</span></Link>
+                </div>
             </header>
 
             <div className="projects-filter">
@@ -44,7 +52,17 @@ const Projects = () => {
                 </Tabs>
             </div>
 
-            <div className="projects-wrap">
+            <section className="projects-wrap" aria-labelledby="projects-list-heading">
+                <div className="projects-results-heading">
+                    <div>
+                        <p className="projects-eyebrow">EXPLORE OUR COLLECTION</p>
+                        <h2 id="projects-list-heading">Find your next home</h2>
+                    </div>
+                    <p className="projects-count" aria-live="polite">
+                        {filteredProjects.length} {filteredProjects.length === 1 ? "project" : "projects"}
+                    </p>
+                </div>
+
                 {filteredProjects.length > 0 ? (
                     <Grid container spacing={4}>
                         {filteredProjects.map((project) => (
@@ -60,7 +78,7 @@ const Projects = () => {
                         <Link to="/contact">Contact us</Link>
                     </div>
                 )}
-            </div>
+            </section>
         </div>
     );
 };

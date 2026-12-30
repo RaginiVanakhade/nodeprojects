@@ -70,33 +70,44 @@ const About = () => {
     return (
         <div className="about-page">
             <header className="ab-banner" style={bg(IMAGES.banner)}>
-                <h1>Places people are proud to call home</h1>
-                <p>Building trust through quality and innovation.</p>
+                <div className="ab-banner-inner">
+                    <p className="ab-eyebrow">ABOUT {company.companyName || "OUR COMPANY"}</p>
+                    <h1>Places people are proud to call home</h1>
+                    <p>Thoughtful spaces, clear guidance, and a better way to find your next home.</p>
+                    <Link to="/projects" className="ab-banner-link">Explore our projects <span aria-hidden="true">→</span></Link>
+                </div>
             </header>
 
             <section className="ab-intro">
-                <h2>{company.companyName}</h2>
-                <p>{company.description}</p>
+                <p className="ab-eyebrow">OUR STORY</p>
+                <h2>{company.companyName || "A thoughtful approach to better living"}</h2>
+                <p>{company.description || "We bring care and clarity to every stage of finding a place to call home."}</p>
             </section>
 
             {[
-                ["Our vision", company.vision, IMAGES.vision],
-                ["Our mission", company.mission, IMAGES.mission],
-            ].map(([title, text, image]) => (
-                <section key={title} className="ab-wrap ab-row">
-                    <img src={image} alt="Furnished living room" />
-                    <div>
+                ["Our vision", company.vision || "To create welcoming places where people can build a life that feels like their own.", IMAGES.banner],
+                ["Our mission", company.mission || "To make every step clearer, from exploring a project to settling into a new home.", IMAGES.mission],
+            ].map(([title, text, image], index) => (
+                <section key={title} className={`ab-wrap ab-row${index === 1 ? " ab-row-reverse" : ""}`}>
+                    <img src={image} alt={title} loading="lazy" />
+                    <div className="ab-row-copy">
+                        <p className="ab-eyebrow">WHAT GUIDES US</p>
                         <h2>{title}</h2>
                         <p>{text}</p>
                     </div>
                 </section>
             ))}
 
-            <section className="ab-wrap">
-                <h2>What we build</h2>
+            <section className="ab-wrap ab-section">
+                <div className="ab-section-heading">
+                    <p className="ab-eyebrow">PLACES FOR EVERY CHAPTER</p>
+                    <h2>What we build</h2>
+                    <p>Explore spaces made for living, working, and creating something of your own.</p>
+                </div>
                 <div className="ab-services">
                     {SERVICES.map(([title, text, image]) => (
                         <article key={title} style={bg(image)}>
+                            <span className="ab-service-mark" aria-hidden="true">✦</span>
                             <h3>{title}</h3>
                             <p>{text}</p>
                         </article>
@@ -106,7 +117,10 @@ const About = () => {
 
             <section className="ab-band">
                 <div className="ab-wrap">
-                    <h2>Why buyers choose us</h2>
+                    <div className="ab-section-heading">
+                        <p className="ab-eyebrow">A BETTER EXPERIENCE</p>
+                        <h2>Confidence in every detail</h2>
+                    </div>
                     <div className="ab-reasons">
                         {REASONS.map(([title, text]) => (
                             <article key={title}>
@@ -118,8 +132,12 @@ const About = () => {
                 </div>
             </section>
 
-            <section className="ab-wrap">
-                <h2>Your home buying journey</h2>
+            <section className="ab-wrap ab-section">
+                <div className="ab-section-heading">
+                    <p className="ab-eyebrow">HERE WHEN YOU NEED US</p>
+                    <h2>Your home buying journey</h2>
+                    <p>Our team will help you understand each step and the choices ahead.</p>
+                </div>
                 <ol className="ab-steps">
                     {STEPS.map(([title, text]) => (
                         <li key={title}>
@@ -131,8 +149,11 @@ const About = () => {
             </section>
 
             {milestones.length > 0 && (
-                <section className="ab-wrap">
-                    <h2>Our milestones</h2>
+                <section className="ab-wrap ab-section">
+                    <div className="ab-section-heading">
+                        <p className="ab-eyebrow">OUR JOURNEY SO FAR</p>
+                        <h2>Milestones that matter</h2>
+                    </div>
                     <div className="ab-milestones">
                         {milestones.map((item) => (
                             <article key={item._id}>
@@ -146,8 +167,11 @@ const About = () => {
             )}
 
             {team.length > 0 && (
-                <section className="ab-wrap">
-                    <h2>Our leadership</h2>
+                <section className="ab-wrap ab-section">
+                    <div className="ab-section-heading">
+                        <p className="ab-eyebrow">THE PEOPLE BEHIND THE WORK</p>
+                        <h2>Meet our team</h2>
+                    </div>
                     <div className="ab-team">
                         {team.map((member) => (
                             <article key={member._id}>
@@ -162,8 +186,12 @@ const About = () => {
             )}
 
             <section className="ab-cta" style={bg(IMAGES.cta)}>
-                <h2>See our projects in person</h2>
-                <Link to="/contact">Book a site visit</Link>
+                <div className="ab-cta-content">
+                    <p className="ab-eyebrow">LET’S TAKE THE NEXT STEP</p>
+                    <h2>Come see what feels possible.</h2>
+                    <p>Talk with our team or visit one of our projects to find the right fit for you.</p>
+                    <Link to="/contact">Book a site visit <span aria-hidden="true">→</span></Link>
+                </div>
             </section>
         </div>
     );

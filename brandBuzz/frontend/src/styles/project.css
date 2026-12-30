@@ -1,71 +1,318 @@
-#root .projects-page { min-height: 70vh; background: #f3f6fa; color: #0f172a; }
+#root .projects-page {
+    min-height: 70vh;
+    background: #f5f6f5;
+    color: #142b3b;
+}
 
 #root .projects-banner {
-    padding: 88px 24px 120px;
-    text-align: center;
-    color: #fff;
+    position: relative;
+    display: flex;
+    min-height: 480px;
+    align-items: center;
+    padding: 72px 24px 112px;
     background:
-        linear-gradient(rgba(9, 16, 32, 0.65), rgba(9, 16, 32, 0.75)),
-        url("https://images.pexels.com/photos/2497637/pexels-photo-2497637.jpeg?auto=compress&w=1920") center / cover,
-        #0f172a;
+        linear-gradient(90deg, rgba(11, 31, 45, 0.88), rgba(11, 31, 45, 0.42) 65%, rgba(11, 31, 45, 0.12)),
+        var(--img) center / cover,
+        #142b3b;
+    color: #fff;
 }
-#root .projects-banner h1 { margin: 0 0 12px; font-size: clamp(2.3rem, 6vw, 4rem); letter-spacing: -0.04em; }
-#root .projects-banner p { margin: 0; color: #e2e8f0; font-size: 18px; }
 
-/* floating filter bar */
+#root .projects-banner-content {
+    width: min(1160px, 100%);
+    margin: 0 auto;
+}
+
+#root .projects-page .projects-eyebrow {
+    margin: 0 0 14px;
+    color: #e2c487;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+#root .projects-banner h1 {
+    max-width: 760px;
+    margin: 0 0 16px;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: clamp(2.8rem, 7vw, 5.2rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+}
+
+#root .projects-banner-content > p:not(.projects-eyebrow) {
+    max-width: 620px;
+    margin: 0 0 26px;
+    color: #e2e8eb;
+    font-size: clamp(1rem, 2vw, 1.18rem);
+    line-height: 1.7;
+}
+
+#root .projects-page .projects-banner-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 22px;
+    border: 1px solid #e2c487;
+    border-radius: 4px;
+    background: #e2c487;
+    color: #142b3b;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#root .projects-page .projects-banner-link:hover {
+    background: transparent;
+    color: #fff;
+}
+
 #root .projects-filter {
     position: relative;
+    z-index: 1;
     width: fit-content;
-    max-width: calc(100% - 24px);
-    margin: -34px auto 0;
-    padding: 10px;
-    border-radius: 99px;
+    max-width: calc(100% - 32px);
+    margin: -38px auto 0;
+    padding: 8px;
+    border: 1px solid #e8e6df;
+    border-radius: 8px;
     background: #fff;
-    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+    box-shadow: 0 18px 45px rgba(20, 43, 59, 0.12);
 }
-#root main .projects-page .MuiTab-root { margin: 0 4px; padding: 10px 20px; background: transparent; color: #334155; }
-#root main .projects-page .MuiTab-root.Mui-selected { background: #0f172a; color: #fff; }
 
-#root .projects-wrap { max-width: 1248px; margin: 0 auto; padding: 56px 24px 88px; }
+#root main .projects-page .MuiTabs-root {
+    min-height: 48px;
+}
 
-/* project cards */
+#root main .projects-page .MuiTab-root {
+    min-height: 44px;
+    margin: 0 3px;
+    padding: 9px 18px;
+    border-radius: 4px;
+    color: #52616b;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: none;
+}
+
+#root main .projects-page .MuiTab-root.Mui-selected {
+    background: #142b3b;
+    color: #fff;
+}
+
+#root main .projects-page .MuiTabs-indicator {
+    display: none;
+}
+
+#root .projects-wrap {
+    width: min(1240px, 100%);
+    margin: 0 auto;
+    padding: 68px 24px 96px;
+}
+
+#root .projects-results-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+#root .projects-results-heading .projects-eyebrow {
+    margin-bottom: 9px;
+    color: #a47e3e;
+}
+
+#root .projects-results-heading h2 {
+    margin: 0;
+    color: #142b3b;
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+}
+
+#root .projects-page .projects-count {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 8px 13px;
+    border: 1px solid #e3ded2;
+    border-radius: 99px;
+    color: #65717b;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
 #root main .projects-page .MuiCard-root {
     display: flex;
-    flex-direction: column;
     height: 100%;
-    overflow: hidden;
-    border: 1px solid #e5eaf2;
-    border-radius: 24px;
-    background: linear-gradient(180deg, #fff, #fbfdff);
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.09);
-    transition: transform 0.25s, box-shadow 0.25s;
-}
-#root main .projects-page .MuiCard-root:hover { transform: translateY(-6px); box-shadow: 0 22px 48px rgba(15, 23, 42, 0.18); }
-#root main .projects-page .project-card .MuiCardContent-root { flex: 1; display: flex; flex-direction: column; padding: 18px 20px 20px; }
-#root .projects-page .project-card-title { margin-bottom: 6px; color: #111827; letter-spacing: -0.02em; }
-#root .projects-page .project-card-location { color: #64748b; font-size: 14px; }
-#root .projects-page .project-card-price {
-    display: flex;
     flex-direction: column;
-    gap: 2px;
-    margin-top: 14px;
-    padding: 8px 12px;
-    border: 1px solid #ccefe7;
-    border-radius: 14px;
-    background: linear-gradient(120deg, #f0fdfa, #f0f9ff);
+    overflow: hidden;
+    border: 1px solid #e8e6df;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(20, 43, 59, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-#root .projects-page .project-card-price-label { color: #64748b; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-#root .projects-page .project-card-price-value { color: #0f766e; font-size: 1.15rem; font-weight: 800; line-height: 1.25; }
-#root main .projects-page .project-card-price + .project-card-button { margin-top: 12px; }
-#root main .projects-page .project-card-location + .project-card-button { margin-top: auto; }
 
-#root .projects-empty { padding: 56px 24px; border-radius: 24px; background: #fff; text-align: center; }
-#root .projects-empty h2 { margin: 0 0 8px; }
-#root .projects-empty p { margin: 0 0 24px; color: #52617a; }
-#root .projects-empty a { padding: 12px 28px; border-radius: 99px; background: #0f172a; color: #fff; font-weight: 600; text-decoration: none; }
+#root main .projects-page .MuiCard-root:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 44px rgba(20, 43, 59, 0.13);
+}
 
-@media (max-width: 600px) {
-    #root .projects-banner { padding: 56px 16px 80px; }
-    #root .projects-filter { border-radius: 20px; }
-    #root .projects-wrap { padding: 36px 16px 56px; }
+#root main .projects-page .project-card-media img {
+    height: 230px;
+}
+
+#root main .projects-page .project-card .MuiCardContent-root {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 22px;
+}
+
+#root .projects-page .project-card-title {
+    margin-bottom: 6px;
+    color: #142b3b;
+    font-family: Georgia, serif;
+    font-size: 1.3rem;
+}
+
+#root .projects-page .project-card-location {
+    color: #65717b;
+    font-size: 0.92rem;
+}
+
+#root .projects-page .project-card-price {
+    margin-top: 16px;
+    padding: 10px 13px;
+    border: 1px solid #e8e2d4;
+    border-radius: 8px;
+    background: #faf8f3;
+}
+
+#root .projects-page .project-card-price-label {
+    color: #65717b;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+#root .projects-page .project-card-price-value {
+    color: #80602b;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+#root main .projects-page .project-card-button {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 10px 18px;
+    border-radius: 4px;
+    background: #142b3b;
+    color: #fff;
+    font-weight: 700;
+    text-transform: none;
+}
+
+#root main .projects-page .project-card-price + .project-card-button {
+    margin-top: 14px;
+}
+
+#root main .projects-page .project-card-location + .project-card-button {
+    margin-top: auto;
+}
+
+#root .projects-empty {
+    padding: clamp(36px, 7vw, 72px) 24px;
+    border: 1px solid #e8e6df;
+    border-radius: 12px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(20, 43, 59, 0.05);
+}
+
+#root .projects-empty h2 {
+    margin: 0 0 10px;
+    color: #142b3b;
+    font-family: Georgia, serif;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 500;
+}
+
+#root .projects-empty p {
+    margin: 0 0 24px;
+    color: #65717b;
+}
+
+#root .projects-empty a {
+    display: inline-flex;
+    padding: 12px 22px;
+    border-radius: 4px;
+    background: #142b3b;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#root .projects-page a:focus-visible,
+#root .projects-page button:focus-visible {
+    outline: 3px solid #bd9144;
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    #root .projects-banner {
+        min-height: 420px;
+        padding: 64px 20px 96px;
+    }
+
+    #root .projects-filter {
+        max-width: calc(100% - 24px);
+        padding: 5px;
+        border-radius: 8px;
+    }
+
+    #root main .projects-page .MuiTab-root {
+        margin: 0 1px;
+        padding: 8px 12px;
+        font-size: 0.82rem;
+    }
+
+    #root .projects-wrap {
+        padding: 56px 18px 72px;
+    }
+
+    #root .projects-results-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    #root main .projects-page .project-card-media img {
+        height: 210px;
+    }
+}
+
+@media (max-width: 400px) {
+    #root .projects-banner {
+        min-height: 400px;
+    }
+
+    #root .projects-filter {
+        width: calc(100% - 20px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #root .projects-page *,
+    #root .projects-page *::before,
+    #root .projects-page *::after {
+        transition-duration: 0.01ms !important;
+    }
 }
